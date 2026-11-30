@@ -1,211 +1,178 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Phone, X, Menu, ChevronDown } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-const phoneNumbers = [
-  { label: "Main Clinic", number: "061-451237", href: "tel:+977061451237" },
-  
-];
+import { usePathname } from "next/navigation";
+import { Phone, X, Menu, ArrowRight } from "lucide-react";
+import { useState, useEffect } from "react";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
+  { href: "/about", label: "About" },
   { href: "/treatments", label: "Treatments" },
-  { href: "/team", label: "Our Team" },
+  { href: "/team", label: "Team" },
   { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact Us" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [callOpen, setCallOpen] = useState(false);
-  const callRef = useRef<HTMLDivElement>(null);
 
-  // Close menus on route change
   useEffect(() => {
     const handle = setTimeout(() => {
       setMobileOpen(false);
-      setCallOpen(false);
     }, 0);
     return () => clearTimeout(handle);
   }, [pathname]);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [mobileOpen]);
 
-  // Close call dropdown on outside click
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (callRef.current && !callRef.current.contains(e.target as Node)) {
-        setCallOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, []);
-
   return (
-    <>
-    <nav className="bg-brand-paper border-b border-brand-line sticky top-0 z-40">
-      <div className="max-w-[1180px] mx-auto px-7 flex items-center justify-between h-[76px]">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-[10px]  font-extrabold tracking-[0.02em]">
-          <Image src="/asdf.png" alt="Physiofitness Robotics Physio" height={20} width={200} unoptimized className="object-contain height-auto width-auto"/> 
+    <header className="bg-surface-card/95 backdrop-blur-sm border-b border-line-hairline sticky top-0 z-40">
+      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-16 gap-6">
+        {/* Brand logo */}
+        <Link
+          href="/"
+          className="flex items-center shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/30"
+        >
+          <Image
+            src="/asdf.png"
+            alt="PhysioFitness Pain and Rehabilitation Center"
+            width={160}
+            height={63}
+            priority
+            className="h-10 w-auto object-contain"
+          />
         </Link>
 
-        {/* Desktop nav */}
-        <div className="hidden lg:flex items-center gap-[30px]">
+        {/* Desktop navigation */}
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
           {navLinks.map(({ href, label }) => {
-            const isActive = pathname === href;
+            const isActive =
+              href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
               <Link
                 key={href}
                 href={href}
-                className={`relative text-[14px] font-medium py-[6px] transition-colors ${
+                className={`relative py-2 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/30 rounded-sm ${
                   isActive
-                    ? "text-brand-ink font-bold after:absolute after:left-0 after:right-0 after:bottom-[-2px] after:h-[2px] after:bg-brand-olive after:rounded-[2px]"
-                    : "text-[#3f3f3f] hover:text-brand-ink"
+                    ? "text-ink-primary"
+                    : "text-ink-muted hover:text-ink-primary"
                 }`}
               >
                 {label}
+                {isActive && (
+                  <span
+                    className="absolute left-0 right-0 -bottom-[1px] h-0.5 bg-accent-blue rounded-full"
+                    aria-hidden="true"
+                  />
+                )}
               </Link>
             );
           })}
-          {/* Desktop Call Now dropdown */}
-          <div ref={callRef} className="relative">
-            <button
-              onClick={() => setCallOpen((v) => !v)}
-              className="inline-flex items-center gap-[6px] bg-brand-blue text-white rounded-full px-[18px] py-[10px] text-[13px] font-semibold hover:opacity-90 transition-opacity"
-            >
-              <Phone size={14} />
-              Call Now
-              <ChevronDown
-                size={13}
-                className={`transition-transform duration-200 ${callOpen ? "rotate-180" : "rotate-0"}`}
-              />
-            </button>
+        </nav>
 
-            {/* Dropdown */}
-            <div
-              className={`absolute right-0 top-[calc(100%+10px)] w-[220px] bg-white border border-brand-line rounded-[14px] shadow-[0_16px_40px_-12px_rgba(38,43,21,0.2)] overflow-hidden transition-all duration-200 origin-top-right ${
-                callOpen
-                  ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                  : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
-              }`}
-            >
-              {phoneNumbers.map(({ label, number, href }) => (
-                <a
-                  key={href}
-                  href={href}
-                  onClick={() => setCallOpen(false)}
-                  className="flex items-center gap-3 px-4 py-[14px] hover:bg-brand-paper transition-colors group border-b border-brand-line last:border-b-0"
-                >
-                  <span className="w-8 h-8 rounded-full bg-brand-paper border border-brand-line grid place-items-center text-brand-olive flex-shrink-0 group-hover:bg-brand-olive group-hover:text-white group-hover:border-brand-olive transition-colors">
-                    <Phone size={13} />
-                  </span>
-                  <div>
-                    <div className="text-[11px] text-brand-sage font-semibold tracking-[0.04em] uppercase">{label}</div>
-                    <div className="text-[13.5px] text-brand-ink font-semibold">{number}</div>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
+        {/* Desktop actions: 1 quiet link + 1 primary button */}
+        <div className="hidden lg:flex items-center gap-4 shrink-0">
+          <a
+            href="tel:+977061451237"
+            className="inline-flex items-center gap-2 text-[13px] font-medium text-ink-secondary hover:text-ink-primary transition-colors duration-150 font-mono tabular-nums px-2 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/30"
+          >
+            <Phone className="w-4 h-4 text-ink-muted" strokeWidth={1.5} />
+            061-451237
+          </a>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 bg-accent-blue hover:bg-accent-blue-hover text-white rounded-lg px-4 h-9 text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/40"
+          >
+            Book assessment
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+          </Link>
         </div>
 
-        {/* Hamburger button — icon morphs with rotation */}
+        {/* Mobile menu trigger */}
         <button
-          className="lg:hidden p-2 text-brand-ink"
+          type="button"
+          className="lg:hidden p-2 -mr-2 text-ink-primary rounded-lg hover:bg-surface-raised transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/30"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}
         >
-          <span className={`block transition-transform duration-300 ${mobileOpen ? "rotate-90 scale-110" : "rotate-0 scale-100"}`}>
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-          </span>
+          {mobileOpen ? (
+            <X className="w-5 h-5" strokeWidth={1.5} />
+          ) : (
+            <Menu className="w-5 h-5" strokeWidth={1.5} />
+          )}
         </button>
       </div>
 
-      {/* Mobile drawer — always in DOM so CSS transitions play on close too */}
+      {/* Mobile drawer */}
       <div
-        className={`lg:hidden fixed inset-0 top-[76px] z-30 flex transition-all duration-300 ${
-          mobileOpen ? "pointer-events-auto" : "pointer-events-none"
+        className={`lg:hidden fixed inset-0 top-16 z-30 flex overflow-hidden transition-opacity duration-200 ${
+          mobileOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         }`}
       >
-        {/* Backdrop */}
         <div
-          className={`absolute inset-0 bg-brand-ink/40 backdrop-blur-sm transition-opacity duration-300 ${
-            mobileOpen ? "opacity-100" : "opacity-0"
-          }`}
+          className="absolute inset-0 bg-surface-dark/40"
           onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
         />
 
-        {/* Panel slides in from the right */}
         <div
-          className={`relative ml-auto w-[280px] h-full bg-brand-paper border-l border-brand-line flex flex-col shadow-2xl transition-transform duration-300 ease-in-out ${
+          className={`relative ml-auto w-72 h-full bg-surface-card border-l border-line-hairline flex flex-col transition-transform duration-200 ${
             mobileOpen ? "translate-x-0" : "translate-x-full"
           }`}
+          style={{ transitionTimingFunction: "var(--ease-clinical)" }}
         >
-          <div className="flex-1 overflow-y-auto py-6 px-6">
-            {navLinks.map(({ href, label }, i) => {
-              const isActive = pathname === href;
+          <nav aria-label="Mobile" className="flex-1 overflow-y-auto p-6 space-y-1">
+            {navLinks.map(({ href, label }) => {
+              const isActive =
+                href === "/" ? pathname === "/" : pathname.startsWith(href);
               return (
                 <Link
                   key={href}
                   href={href}
-                  style={{
-                    transitionDelay: mobileOpen ? `${i * 40}ms` : "0ms",
-                  }}
-                  className={`flex items-center justify-between py-4 border-b border-brand-line text-[15px] font-medium transition-all duration-200 ${
-                    mobileOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4"
-                  } ${isActive ? "text-brand-olive font-bold" : "text-brand-ink hover:text-brand-olive"}`}
+                  className={`flex items-center justify-between px-3 h-10 rounded-lg text-[15px] font-medium transition-colors duration-150 ${
+                    isActive
+                      ? "bg-accent-blue-soft text-accent-blue"
+                      : "text-ink-secondary hover:bg-surface-raised hover:text-ink-primary"
+                  }`}
                 >
                   {label}
                   {isActive && (
-                    <span className="w-[6px] h-[6px] rounded-full bg-brand-olive" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent-blue" />
                   )}
                 </Link>
               );
             })}
-          </div>
+          </nav>
 
-          <div
-            style={{ transitionDelay: mobileOpen ? `${navLinks.length * 40}ms` : "0ms" }}
-            className={`p-6 border-t border-brand-line transition-all duration-200 ${
-              mobileOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-            }`}
-          >
+          <div className="p-6 border-t border-line-hairline space-y-3">
+            <a
+              href="tel:+977061451237"
+              className="flex items-center justify-center gap-2 bg-surface-raised border border-line-hairline text-ink-primary rounded-lg h-10 text-[13px] font-mono tabular-nums font-medium hover:bg-line-hairline/50 transition-colors duration-150"
+            >
+              <Phone className="w-4 h-4 text-ink-muted" strokeWidth={1.5} />
+              +977 061-451237
+            </a>
             <Link
               href="/contact"
-              className="flex items-center justify-center gap-2 bg-brand-blue text-white rounded-full py-3 text-[13px] font-semibold hover:opacity-90 transition-opacity"
+              className="flex items-center justify-center gap-2 bg-accent-blue hover:bg-accent-blue-hover text-white rounded-lg h-10 text-[13px] font-medium transition-colors duration-150"
             >
-              <Phone size={14} />
-              Call Now: +977 061-451237
+              Book assessment
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
             </Link>
           </div>
         </div>
       </div>
-    </nav>
-
-    {/* WhatsApp button — hidden while mobile drawer is open */}
-    <a
-      href="#"
-      aria-label="Chat on WhatsApp"
-      title="Chat on WhatsApp"
-      className={`fixed right-[22px] bottom-[22px] w-[52px] h-[52px] rounded-full bg-brand-green text-white grid place-items-center shadow-[0_12px_30px_-8px_rgba(0,30,61,0.4)] z-50 hover:-translate-y-[3px] transition-all duration-300 ${
-        mobileOpen ? "opacity-0 pointer-events-none scale-75" : "opacity-100 scale-100"
-      }`}
-    >
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.8-.7-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2.8.9-3.1-.2-.3c-.9-1.3-1.3-2.9-1.3-4.5C3.6 7.4 7.4 3.6 12 3.6S20.4 7.4 20.4 12 16.6 20.2 12 20.2z" />
-      </svg>
-    </a>
-    </>
+    </header>
   );
 }

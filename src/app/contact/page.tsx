@@ -1,94 +1,140 @@
+import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import PageBanner from "@/components/shared/PageBanner";
 import ContactForm from "./ContactForm";
 
 export default function ContactPage() {
-
   return (
     <>
-      <PageBanner title="Contact Us" crumb="Contact Us" />
+      <PageBanner
+        title="Contact & appointments"
+        crumb="Contact"
+        subtitle="Call the clinic desk or send a message to schedule your initial physiotherapy assessment."
+      />
 
-      <section className="py-[70px]">
-        <div className="max-w-[1180px] mx-auto px-7">
-          {/* Contact cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
-            <div className="flex items-center gap-6">
-              <div className="w-20 h-20 rounded-full bg-brand-blue text-white grid place-items-center flex-shrink-0">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/>
-                </svg>
+      <section className="py-16 lg:py-24">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Clinic Info Column */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="bg-surface-card border border-line-hairline rounded-2xl p-6 space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-accent-blue-soft text-accent-blue grid place-items-center shrink-0">
+                    <Phone className="w-[18px] h-[18px]" strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <h2 className="text-[15px] font-medium text-ink-primary">
+                      Phone
+                    </h2>
+                    <a
+                      href="tel:+977061451237"
+                      className="text-[14.5px] font-mono tabular-nums text-accent-blue hover:text-accent-blue-hover transition-colors duration-150 mt-0.5 inline-block"
+                    >
+                      +977 061-451237
+                    </a>
+                  </div>
+                </div>
+
+                <div className="border-t border-line-hairline pt-6 flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-accent-blue-soft text-accent-blue grid place-items-center shrink-0">
+                    <Mail className="w-[18px] h-[18px]" strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <h2 className="text-[15px] font-medium text-ink-primary">
+                      Email
+                    </h2>
+                    <a
+                      href="mailto:physiofitnesspain@gmail.com"
+                      className="text-[14.5px] text-ink-secondary hover:text-accent-blue transition-colors duration-150 mt-0.5 inline-block break-all"
+                    >
+                      physiofitnesspain@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="border-t border-line-hairline pt-6 flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-accent-green-soft text-accent-green grid place-items-center shrink-0">
+                    <Clock className="w-[18px] h-[18px]" strokeWidth={1.5} />
+                  </div>
+                  <div className="flex-1">
+                    <h2 className="text-[15px] font-medium text-ink-primary mb-2">
+                      Opening hours
+                    </h2>
+                    <div className="space-y-1.5 text-[13.5px]">
+                      <div className="flex justify-between gap-4">
+                        <span className="text-ink-secondary">Mon – Fri</span>
+                        <span className="font-mono tabular-nums text-ink-primary">
+                          07:00 – 21:00
+                        </span>
+                      </div>
+                      <div className="flex justify-between gap-4">
+                        <span className="text-ink-secondary">Saturday</span>
+                        <span className="font-mono tabular-nums text-ink-primary">
+                          09:00 – 21:00
+                        </span>
+                      </div>
+                      <div className="flex justify-between gap-4">
+                        <span className="text-ink-secondary">Sunday</span>
+                        <span className="text-accent-green font-medium">
+                          By appointment
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div>
-                <h4 className="text-[22px] text-brand-ink mb-1">Email</h4>
-                <p className="text-brand-sage text-[14.5px]">physiofitnesspain@gmail.com</p>
+
+              {/* Address Card */}
+              <div className="bg-surface-dark text-ink-on-dark rounded-2xl p-6 sm:p-8 border border-line-dark">
+                <div className="clinical-rule mb-4" aria-hidden="true">
+                  <span className="clinical-rule-blue" />
+                  <span className="clinical-rule-green" />
+                </div>
+                <div className="flex items-start gap-3">
+                  <MapPin
+                    className="w-[18px] h-[18px] text-ink-on-dark-muted shrink-0 mt-1"
+                    strokeWidth={1.5}
+                  />
+                  <div>
+                    <h2 className="text-[18px] font-medium text-ink-on-dark mb-1.5">
+                      Clinic address
+                    </h2>
+                    <p className="text-[14.5px] text-ink-on-dark-muted leading-relaxed">
+                      PhysioFitness Pain and Rehabilitation Center
+                      <br />
+                      Birauta-17, Pokhara 33700
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-6">
-              <div className="w-20 h-20 rounded-full bg-brand-blue text-white grid place-items-center flex-shrink-0">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
-                </svg>
-              </div>
-              <div>
-                <h4 className="text-[22px] text-brand-ink mb-1">Phone</h4>
-                <p className="text-brand-sage text-[14.5px]">+977 061-451237</p>
-              </div>
+            {/* Contact Form Column */}
+            <div className="lg:col-span-7 bg-surface-card border border-line-hairline rounded-2xl p-6 sm:p-8">
+              <h2 className="text-[22px] font-medium text-ink-primary mb-1.5">
+                Send a booking or enquiry
+              </h2>
+              <p className="text-[14px] text-ink-secondary mb-6">
+                Fill in your details below and our clinic desk will follow up with available times.
+              </p>
+              <ContactForm />
             </div>
           </div>
 
-          {/* Address card */}
-          <div className="relative bg-brand-ink text-brand-paper rounded-[22px] px-6 py-8 sm:px-12 sm:py-14 max-w-[540px] overflow-hidden mb-9">
-            <div className="absolute right-[-40px] top-[-40px] w-[200px] h-[200px] rounded-full bg-brand-mist/[0.06]" />
-            <h3 className="text-white text-[30px] tracking-[-0.01em] mb-[18px] relative z-10">
-              <span className="font-serif italic font-normal text-brand-mist">Our</span> Address
-            </h3>
-            <p className="text-brand-mist text-[15px] leading-[1.6] relative z-10">
-              Birauta-17, Pokhara
-            </p>
-          </div>
-
-          {/* Contact form */}
-          <div className="bg-white rounded-[22px] border border-brand-line p-6 sm:p-[56px_60px] mt-9">
-            <h2 className="text-[30px] tracking-[-0.01em] mb-2">
-              Fill Contact Form{" "}
-              <span className="font-serif italic font-normal text-brand-olive">To Reach Us.</span>{" "}
-              It&apos;s <span className="font-serif italic font-normal text-brand-olive">Easy.</span>
-            </h2>
-            <p className="text-brand-sage text-[14px] mb-9">Please fill out the form below and we will get back to you soon.</p>
-            <ContactForm />
-          </div>
-
-          {/* Map placeholder */}
-          <div
-            className="mt-12 rounded-[18px] overflow-hidden border border-brand-line aspect-[4/3] sm:aspect-[16/5] relative"
-            style={{
-              background: `
-                repeating-linear-gradient(0deg, transparent 0 60px, rgba(115,192,26,.08) 60px 61px),
-                repeating-linear-gradient(90deg, transparent 0 60px, rgba(115,192,26,.08) 60px 61px),
-                linear-gradient(135deg, #f0fae0, #d6eeb0)
-              `,
-            }}
-          >
-            {/* <div
-              className="absolute left-[52%] top-[42%] w-[38px] h-[38px] rounded-[50%_50%_50%_0] bg-brand-olive shadow-[0_10px_24px_-8px_rgba(38,43,21,0.5)] grid place-items-center"
-              style={{ transform: "rotate(-45deg)" }}
-            >
-              <div className="w-[14px] h-[14px] rounded-full bg-white" />
+          {/* Map */}
+          <div className="mt-10 bg-surface-card border border-line-hairline rounded-2xl p-2">
+            <div className="rounded-xl overflow-hidden aspect-[4/3] sm:aspect-[16/6] bg-surface-raised">
+              <iframe
+                title="PhysioFitness Pain and Rehabilitation Center location map"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3516.39856379568!2d83.9736332!3d28.195200999999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399595003dc815ab%3A0xbdfa1d91f44316e6!2sPhysioFitness%20Pain%20And%20Rehabilitation%20Centre!5e0!3m2!1sen!2snp!4v1780385376366!5m2!1sen!2snp"
+                className="w-full h-full border-0"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
-            <div className="absolute left-[50%] top-[58%] bg-white border border-brand-line px-[18px] py-[10px] rounded-full text-[13px] font-semibold text-brand-ink shadow-[0_8px_20px_-6px_rgba(38,43,21,0.25)]">
-              Physiofitness · HBR Layout
-            </div> */}
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3516.39856379568!2d83.9736332!3d28.195200999999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399595003dc815ab%3A0xbdfa1d91f44316e6!2sPhysioFitness%20Pain%20And%20Rehabilitation%20Centre!5e0!3m2!1sen!2snp!4v1780385376366!5m2!1sen!2snp"
-              className="w-full h-full border-0"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
           </div>
         </div>
       </section>
     </>
   );
 }
-  

@@ -1,86 +1,156 @@
 import Link from "next/link";
+import { ArrowRight, Calendar } from "lucide-react";
 import PageBanner from "@/components/shared/PageBanner";
 import { getBlogPosts } from "@/lib/blogs";
 
 export const dynamic = "force-dynamic";
 
-const grad = "from-[#3a7a12] to-[#73c01a]";
-
 export default async function BlogPage() {
   const posts = await getBlogPosts();
 
-  const categories = [
-    { name: "Blogs", count: posts.length },
-    { name: "Uncategorized", count: posts.filter((p) => p.category === "Uncategorized").length },
-  ];
+  const categoryCounts = posts.reduce<Record<string, number>>((acc, post) => {
+    const key = post.category || "General";
+    acc[key] = (acc[key] ?? 0) + 1;
+    return acc;
+  }, {});
 
-  const latestPosts = posts.slice(0, 3);
+  const categories = Object.entries(categoryCounts).map(([name, count]) => ({
+    name,
+    count,
+  }));
+
+  const latestPosts = posts.slice(0, 4);
 
   return (
     <>
-      <PageBanner title="Blog" crumb="Blog" />
+      <PageBanner
+        title="Clinic journal"
+        crumb="Blog"
+        subtitle="Practical notes on physiotherapy, pain management, posture, and safe return to movement."
+      />
 
-      <section className="py-[70px]">
-        <div className="max-w-[1180px] mx-auto px-7">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.7fr_1fr] gap-14">
+      <section className="py-16 lg:py-24">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Main feed */}
-            <div>
-              {posts.map(({ title, slug, category, date, excerpt }) => (
-                <article key={slug} className="border-b border-brand-line pb-9 mb-9 last:border-b-0 last:mb-0">
-                  <Link href={`/blog/${slug}`} className="block">
-                    <div className={`aspect-[16/9] rounded-[14px] overflow-hidden bg-gradient-to-br ${grad} relative mb-[22px]`}>
-                      <span className="absolute inset-0 grid place-items-center text-brand-ink/35 text-[11px] tracking-[0.24em] uppercase">{category}</span>
-                    </div>
-                    <span className="inline-block bg-brand-paper text-brand-olive border border-brand-line rounded-[4px] px-[10px] py-[3px] text-[11px] font-semibold tracking-[0.04em] mb-3">{date}</span>
-                    <h3 className="text-[22px] tracking-[-0.01em] leading-[1.25] mb-[10px] hover:text-brand-olive transition-colors">{title}</h3>
-                    <p className="text-brand-sage text-[14px] mb-4">{excerpt}</p>
-                  </Link>
-                  <Link
-                    href={`/blog/${slug}`}
-                    className="inline-flex items-center gap-[6px] bg-brand-blue text-white px-4 py-2 rounded-full text-[12px] font-semibold hover:opacity-90 transition-opacity"
+            <div className="lg:col-span-8 space-y-6">
+              {posts.length === 0 ? (
+                <div className="bg-surface-card border border-line-hairline rounded-2xl p-12 text-center">
+                  <h2 className="text-[18px] font-medium text-ink-primary mb-2">
+                    No articles published yet
+                  </h2>
+                  <p className="text-[14px] text-ink-muted">
+                    Check back soon for clinic guides and rehabilitation notes.
+                  </p>
+                </div>
+              ) : (
+                posts.map(({ title, slug, category, date, excerpt }, idx) => (
+                  <article
+                    key={slug}
+                    className="bg-surface-card border border-line-hairline rounded-2xl p-6 sm:p-8"
                   >
-                    Read More
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-                  </Link>
-                </article>
-              ))}
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-mono tabular-nums text-[12px] text-ink-muted">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="bg-accent-blue-soft text-accent-blue rounded-md px-2.5 py-0.5 text-[12px] font-medium">
+                          {category}
+                        </span>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 font-mono tabular-nums text-[12px] text-ink-muted">
+                        <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        {date}
+                      </span>
+                    </div>
+
+                    <Link href={`/blog/${slug}`} className="block group">
+                      <h2 className="text-[20px] sm:text-[22px] font-medium text-ink-primary leading-snug mb-2.5 group-hover:text-accent-blue transition-colors duration-150">
+                        {title}
+                      </h2>
+                      <p className="text-[14.5px] text-ink-secondary leading-relaxed mb-5">
+                        {excerpt}
+                      </p>
+                    </Link>
+
+                    <Link
+                      href={`/blog/${slug}`}
+                      className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-accent-blue hover:text-accent-blue-hover transition-colors duration-150"
+                    >
+                      Read article
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                    </Link>
+                  </article>
+                ))
+              )}
             </div>
 
             {/* Sidebar */}
-            <aside>
-              {/* Categories widget */}
-              <div className="bg-white border border-brand-line rounded-[14px] overflow-hidden mb-7">
-                <div className="bg-brand-ink text-white px-5 py-[14px] text-[13px] font-bold text-center">Categories</div>
-                <div className="p-[16px_20px]">
-                  {categories.map(({ name, count }) => (
-                    <div key={name} className="flex justify-between items-center py-[10px] border-b border-dashed border-brand-line last:border-b-0 text-[13px]">
-                      <span className="flex items-center gap-2">
-                        <span className="w-[6px] h-[6px] rounded-full bg-brand-olive flex-shrink-0" />
-                        {name}
-                      </span>
-                      <span className="text-brand-sage text-[12px]">({count})</span>
-                    </div>
-                  ))}
+            <aside className="lg:col-span-4 space-y-6">
+              {/* Categories */}
+              <div className="bg-surface-card border border-line-hairline rounded-2xl p-6">
+                <div className="flex items-center gap-2.5 mb-4">
+                  <span className="clinical-rule" aria-hidden="true">
+                    <span className="clinical-rule-blue" />
+                    <span className="clinical-rule-green" />
+                  </span>
+                  <h3 className="text-[14px] font-medium text-ink-primary">
+                    Categories
+                  </h3>
                 </div>
-              </div>
-
-              {/* Latest posts widget */}
-              <div className="bg-white border border-brand-line rounded-[14px] overflow-hidden mb-7">
-                <div className="bg-brand-ink text-white px-5 py-[14px] text-[13px] font-bold text-center">Latest Posts</div>
-                <div className="p-[16px_20px]">
-                  {latestPosts.map(({ title, slug, date }) => (
-                    <Link key={slug} href={`/blog/${slug}`} className="flex gap-3 py-[14px] border-b border-dashed border-brand-line last:border-b-0">
-                      <div className={`w-[78px] h-[60px] rounded-[8px] flex-shrink-0 bg-gradient-to-br ${grad}`} />
-                      <div>
-                        <h5 className="text-[12.5px] leading-[1.35] mb-1 text-brand-ink hover:text-brand-olive transition-colors">{title}</h5>
-                        <span className="flex items-center gap-1 text-[11px] text-brand-sage">
-                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                          {date}
+                {categories.length === 0 ? (
+                  <p className="text-[13px] text-ink-muted">No categories yet.</p>
+                ) : (
+                  <div className="divide-y divide-line-hairline">
+                    {categories.map(({ name, count }) => (
+                      <div
+                        key={name}
+                        className="flex justify-between items-center py-2.5 text-[13.5px]"
+                      >
+                        <span className="flex items-center gap-2 text-ink-secondary">
+                          <span className="w-1.5 h-1.5 rounded-full bg-accent-vitality shrink-0" />
+                          {name}
+                        </span>
+                        <span className="font-mono tabular-nums text-ink-muted text-[12px]">
+                          {count}
                         </span>
                       </div>
-                    </Link>
-                  ))}
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Latest posts */}
+              <div className="bg-surface-card border border-line-hairline rounded-2xl p-6">
+                <div className="flex items-center gap-2.5 mb-4">
+                  <span className="clinical-rule" aria-hidden="true">
+                    <span className="clinical-rule-blue" />
+                    <span className="clinical-rule-green" />
+                  </span>
+                  <h3 className="text-[14px] font-medium text-ink-primary">
+                    Latest articles
+                  </h3>
                 </div>
+                {latestPosts.length === 0 ? (
+                  <p className="text-[13px] text-ink-muted">No articles yet.</p>
+                ) : (
+                  <div className="divide-y divide-line-hairline">
+                    {latestPosts.map(({ title, slug, date }) => (
+                      <Link
+                        key={slug}
+                        href={`/blog/${slug}`}
+                        className="block py-3 first:pt-0 last:pb-0 group"
+                      >
+                        <h4 className="text-[14px] font-medium text-ink-primary group-hover:text-accent-blue transition-colors duration-150 leading-snug mb-1">
+                          {title}
+                        </h4>
+                        <span className="font-mono tabular-nums text-[12px] text-ink-muted">
+                          {date}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
             </aside>
           </div>

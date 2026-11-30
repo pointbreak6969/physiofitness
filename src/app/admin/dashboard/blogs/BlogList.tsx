@@ -12,7 +12,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
 
 type Row = {
   id: string;
@@ -36,10 +35,12 @@ export default function BlogList({ posts }: { posts: Row[] }) {
         const data = await res.json().catch(() => ({}));
         throw new Error(data.error || "Failed to delete");
       }
-      toast.success("Blog deleted.");
+      toast.success("Article deleted.");
       router.refresh();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to delete blog.");
+      toast.error(
+        err instanceof Error ? err.message : "Failed to delete article."
+      );
     } finally {
       setDeleting(null);
     }
@@ -47,62 +48,80 @@ export default function BlogList({ posts }: { posts: Row[] }) {
 
   if (posts.length === 0) {
     return (
-      <div className="bg-white border border-brand-line rounded-[14px] py-20 text-center">
-        <p className="text-muted-foreground text-sm mb-4">No blog posts yet.</p>
+      <div className="bg-surface-card border border-line-hairline rounded-2xl py-16 px-6 text-center">
+        <p className="text-ink-muted text-[14px] mb-4">No blog posts yet.</p>
         <Link
           href="/admin/dashboard/blogs/new"
-          className="inline-flex items-center gap-2 bg-brand-blue text-white rounded-full px-5 py-2.5 text-sm font-semibold hover:opacity-90 transition-opacity"
+          className="inline-flex items-center gap-2 bg-accent-blue hover:bg-accent-blue-hover text-white rounded-lg px-4 h-10 text-[13.5px] font-medium transition-colors duration-150"
         >
-          Create your first blog
+          Create first article
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="bg-white border border-brand-line rounded-[14px] overflow-x-auto">
+    <div className="bg-surface-card border border-line-hairline rounded-2xl overflow-x-auto">
       <Table>
         <TableHeader>
-          <TableRow className="bg-muted/40 hover:bg-muted/40">
-            <TableHead className="font-semibold text-brand-ink w-[280px]">Title</TableHead>
-            <TableHead className="font-semibold text-brand-ink">Category</TableHead>
-            <TableHead className="font-semibold text-brand-ink w-[130px]">Date</TableHead>
-            <TableHead className="font-semibold text-brand-ink">Excerpt</TableHead>
-            <TableHead className="font-semibold text-brand-ink text-right w-[150px]">Actions</TableHead>
+          <TableRow className="bg-surface-page hover:bg-surface-page border-b border-line-hairline">
+            <TableHead className="font-medium text-ink-muted text-[13px] w-[280px] px-4 py-3">
+              Title
+            </TableHead>
+            <TableHead className="font-medium text-ink-muted text-[13px] px-4 py-3">
+              Category
+            </TableHead>
+            <TableHead className="font-medium text-ink-muted text-[13px] w-[130px] px-4 py-3">
+              Date
+            </TableHead>
+            <TableHead className="font-medium text-ink-muted text-[13px] px-4 py-3">
+              Excerpt
+            </TableHead>
+            <TableHead className="font-medium text-ink-muted text-[13px] text-right w-[180px] px-4 py-3">
+              Actions
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {posts.map((p) => (
-            <TableRow key={p.id} className="hover:bg-[#f0f9e8]/60 transition-colors">
-              <TableCell className="font-medium text-brand-ink">{p.title}</TableCell>
-              <TableCell>
-                <Badge variant="outline" className="text-xs font-normal border-brand-olive/30 text-brand-ink">
-                  {p.category}
-                </Badge>
+            <TableRow
+              key={p.id}
+              className="border-b border-line-hairline last:border-b-0 hover:bg-surface-page/70 transition-colors duration-150"
+            >
+              <TableCell className="font-medium text-ink-primary px-4 py-3.5">
+                {p.title}
               </TableCell>
-              <TableCell className="text-xs text-muted-foreground">{p.date}</TableCell>
-              <TableCell className="text-sm text-muted-foreground max-w-[260px]">
+              <TableCell className="px-4 py-3.5">
+                <span className="inline-block bg-accent-blue-soft text-accent-blue rounded-md px-2.5 py-0.5 text-[12px] font-medium">
+                  {p.category}
+                </span>
+              </TableCell>
+              <TableCell className="font-mono tabular-nums text-[12.5px] text-ink-muted px-4 py-3.5">
+                {p.date}
+              </TableCell>
+              <TableCell className="text-[13.5px] text-ink-secondary max-w-[260px] px-4 py-3.5">
                 <p className="truncate">{p.excerpt}</p>
               </TableCell>
-              <TableCell className="text-right whitespace-nowrap">
+              <TableCell className="text-right whitespace-nowrap px-4 py-3.5">
                 <div className="inline-flex items-center gap-2">
                   <Link
                     href={`/admin/dashboard/blogs/${p.slug}/edit`}
-                    className="inline-flex items-center gap-1 bg-brand-paper border border-brand-line rounded-full px-3 py-1.5 text-xs font-semibold text-brand-ink hover:bg-brand-olive hover:text-white transition-colors"
+                    className="inline-flex items-center bg-surface-page border border-line-hairline rounded-lg px-3 h-8 text-[12.5px] font-medium text-ink-primary hover:bg-surface-raised transition-colors duration-150"
                   >
                     Edit
                   </Link>
                   <Link
                     href={`/blog/${p.slug}`}
                     target="_blank"
-                    className="inline-flex items-center gap-1 bg-brand-paper border border-brand-line rounded-full px-3 py-1.5 text-xs font-semibold text-brand-ink hover:bg-brand-olive hover:text-white transition-colors"
+                    className="inline-flex items-center bg-surface-page border border-line-hairline rounded-lg px-3 h-8 text-[12.5px] font-medium text-ink-primary hover:bg-surface-raised transition-colors duration-150"
                   >
                     View
                   </Link>
                   <button
+                    type="button"
                     onClick={() => handleDelete(p)}
                     disabled={deleting === p.id}
-                    className="inline-flex items-center gap-1 bg-destructive/10 text-destructive border border-destructive/20 rounded-full px-3 py-1.5 text-xs font-semibold hover:bg-destructive hover:text-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="inline-flex items-center bg-destructive/10 text-destructive border border-destructive/20 rounded-lg px-3 h-8 text-[12.5px] font-medium hover:bg-destructive hover:text-white transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {deleting === p.id ? "…" : "Delete"}
                   </button>

@@ -4,49 +4,77 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ── Brand primitives (change these to re-theme) ──────────────────── */
+/* ── Clinical Cobalt + Vitality Green System (from PhysioFitness logo) ── */
 :root {
-  --brand-ink:    #173913;   /* dark forest green — headings & dark buttons */
-  --brand-olive:  #73c01a;   /* primary green (#73c01a) — CTAs, active     */
-  --brand-blue:   #0e76c5;   /* secondary blue (#0e76c5) — buttons         */
-  --brand-green:  #56a326;   /* WhatsApp badge (#56a326)                    */
-  --brand-sage:   #4a5568;   /* muted gray — secondary text                */
-  --brand-mist:   #e8e8e8;   /* light gray — subtle fills                  */
-  --brand-paper:  #ffffff;   /* page background (white as primary)          */
-  --brand-paper2: #fafafa;   /* slightly off-white bg                      */
-  --brand-line:   #e2e2e2;   /* dividers / input borders                   */
-  --brand-footer: #0d1521;   /* darkest navy — footer bg                   */
+  /* Cool-mineral neutral ramp (tinted toward 210° cobalt) */
+  --surface-page:      #f6f8fa;
+  --surface-card:      #ffffff;
+  --surface-raised:    #edf2f6;
+  --surface-dark:      #0b1f33;
+  --surface-dark-card: #122940;
+
+  --ink-primary:       #0b1f33;
+  --ink-secondary:     #3d5063;
+  --ink-muted:         #5c6f82;
+  --ink-on-dark:       #eef2f6;
+  --ink-on-dark-muted: #9eb0c2;
+
+  --line-hairline:     #e2e8ef;
+  --line-dark:         rgba(238, 242, 246, 0.14);
+
+  /* Brand accents (60-30-10 discipline) */
+  --accent-blue:       #045ca6;
+  --accent-blue-hover: #034a87;
+  --accent-blue-soft:  #ebf3fa;
+  --accent-green:      #2d7a1e;
+  --accent-green-hover:#246418;
+  --accent-green-soft: #eef6ec;
+  --accent-vitality:   #5cb318; /* strictly for status dot & dual-tone signature rule */
+
+  --ease-clinical:     cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Legacy aliases mapped to the unified system */
+  --brand-ink:    var(--ink-primary);
+  --brand-olive:  var(--accent-green);
+  --brand-blue:   var(--accent-blue);
+  --brand-green:  var(--accent-green);
+  --brand-sage:   var(--ink-muted);
+  --brand-mist:   var(--ink-on-dark-muted);
+  --brand-paper:  var(--surface-page);
+  --brand-paper2: var(--surface-raised);
+  --brand-line:   var(--line-hairline);
+  --brand-footer: var(--surface-dark);
 }
 
-/* ── shadcn semantic tokens mapped to brand ──────────────────────── */
+/* ── shadcn semantic tokens ───────────────────────────────────────── */
 :root {
-  --background: var(--brand-paper);
-  --foreground: #2d2d2d;
-  --card: #ffffff;
-  --card-foreground: var(--brand-ink);
-  --popover: #ffffff;
-  --popover-foreground: var(--brand-ink);
-  --primary: var(--brand-ink);
+  --background: var(--surface-page);
+  --foreground: var(--ink-secondary);
+  --card: var(--surface-card);
+  --card-foreground: var(--ink-primary);
+  --popover: var(--surface-card);
+  --popover-foreground: var(--ink-primary);
+  --primary: var(--accent-blue);
   --primary-foreground: #ffffff;
-  --secondary: var(--brand-paper2);
-  --secondary-foreground: var(--brand-ink);
-  --muted: var(--brand-paper2);
-  --muted-foreground: var(--brand-sage);
-  --accent: var(--brand-olive);
-  --accent-foreground: #ffffff;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: var(--brand-line);
-  --input: var(--brand-line);
-  --ring: var(--brand-olive);
-  --radius: 0.875rem;
-  --sidebar: var(--brand-paper);
-  --sidebar-foreground: var(--brand-ink);
-  --sidebar-primary: var(--brand-olive);
+  --secondary: var(--surface-raised);
+  --secondary-foreground: var(--ink-primary);
+  --muted: var(--surface-raised);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--surface-raised);
+  --accent-foreground: var(--ink-primary);
+  --destructive: #dc2626;
+  --border: var(--line-hairline);
+  --input: var(--line-hairline);
+  --ring: var(--accent-blue);
+  --radius: 0.75rem;
+  --sidebar: var(--surface-card);
+  --sidebar-foreground: var(--ink-primary);
+  --sidebar-primary: var(--accent-blue);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: var(--brand-paper2);
-  --sidebar-accent-foreground: var(--brand-ink);
-  --sidebar-border: var(--brand-line);
-  --sidebar-ring: var(--brand-olive);
+  --sidebar-accent: var(--surface-raised);
+  --sidebar-accent-foreground: var(--ink-primary);
+  --sidebar-border: var(--line-hairline);
+  --sidebar-ring: var(--accent-blue);
 }
 
 @theme inline {
@@ -54,9 +82,32 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-plus-jakarta);
   --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-instrument-serif);
 
-  /* Brand color utilities — use as bg-brand-olive, text-brand-sage, etc. */
+  /* Semantic surface, ink, line, and accent utilities */
+  --color-surface-page:      var(--surface-page);
+  --color-surface-card:      var(--surface-card);
+  --color-surface-raised:    var(--surface-raised);
+  --color-surface-dark:      var(--surface-dark);
+  --color-surface-dark-card: var(--surface-dark-card);
+
+  --color-ink-primary:       var(--ink-primary);
+  --color-ink-secondary:     var(--ink-secondary);
+  --color-ink-muted:         var(--ink-muted);
+  --color-ink-on-dark:       var(--ink-on-dark);
+  --color-ink-on-dark-muted: var(--ink-on-dark-muted);
+
+  --color-line-hairline:     var(--line-hairline);
+  --color-line-dark:         var(--line-dark);
+
+  --color-accent-blue:       var(--accent-blue);
+  --color-accent-blue-hover: var(--accent-blue-hover);
+  --color-accent-blue-soft:  var(--accent-blue-soft);
+  --color-accent-green:      var(--accent-green);
+  --color-accent-green-hover:var(--accent-green-hover);
+  --color-accent-green-soft: var(--accent-green-soft);
+  --color-accent-vitality:   var(--accent-vitality);
+
+  /* Legacy aliases */
   --color-brand-ink:    var(--brand-ink);
   --color-brand-olive:  var(--brand-olive);
   --color-brand-blue:   var(--brand-blue);
@@ -92,31 +143,31 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.667);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 1.333);
+  --radius-2xl: calc(var(--radius) * 1.667);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-surface-page text-ink-secondary antialiased;
     font-size: 15px;
     line-height: 1.6;
   }
-  html {
-    @apply font-sans;
-  }
   h1, h2, h3, h4, h5 {
-    color: var(--brand-ink);
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    color: var(--ink-primary);
+    font-weight: 500;
+    letter-spacing: -0.02em;
     margin: 0;
   }
   a {
@@ -125,10 +176,32 @@
   }
 }
 
+/* ── Signature dual-tone clinical rule (Cobalt + Vitality Green) ───── */
+.clinical-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 2px;
+}
+.clinical-rule-blue {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--accent-blue);
+}
+.clinical-rule-green {
+  display: block;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--accent-vitality);
+}
+
 /* ── Markdown article typography ─────────────────────────────────── */
 .markdown-body {
-  color: #3f3f3f;
-  font-size: 15.5px;
+  color: var(--ink-secondary);
+  font-size: 15px;
   line-height: 1.75;
 }
 .markdown-body > *:first-child {
@@ -139,11 +212,11 @@
 .markdown-body h3,
 .markdown-body h4,
 .markdown-body h5 {
-  color: var(--brand-ink);
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.25;
-  margin: 1.9em 0 0.6em;
+  margin: 1.8em 0 0.6em;
 }
 .markdown-body h1 {
   font-size: 28px;
@@ -155,17 +228,19 @@
   font-size: 20px;
 }
 .markdown-body h4 {
-  font-size: 17px;
+  font-size: 16px;
+  font-weight: 600;
 }
 .markdown-body h5 {
   font-size: 15px;
+  font-weight: 600;
 }
 .markdown-body p {
   margin: 0 0 1.1em;
 }
 .markdown-body strong {
-  color: var(--brand-ink);
-  font-weight: 700;
+  color: var(--ink-primary);
+  font-weight: 600;
 }
 .markdown-body ul,
 .markdown-body ol {
@@ -179,65 +254,66 @@
   list-style: decimal;
 }
 .markdown-body li {
-  margin: 0.3em 0;
+  margin: 0.35em 0;
 }
 .markdown-body li::marker {
-  color: var(--brand-olive);
+  color: var(--accent-green);
 }
 .markdown-body a {
-  color: var(--brand-blue);
+  color: var(--accent-blue);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 .markdown-body blockquote {
-  border-left: 3px solid var(--brand-olive);
-  padding: 0.4em 1.1em;
-  margin: 1.2em 0;
-  color: var(--brand-sage);
-  font-style: italic;
-  background: var(--brand-paper2);
+  border-left: 2px solid var(--accent-blue);
+  padding: 0.6em 1.2em;
+  margin: 1.4em 0;
+  color: var(--ink-secondary);
+  background: var(--surface-page);
+  border-radius: 0 8px 8px 0;
 }
 .markdown-body table {
   width: 100%;
   border-collapse: collapse;
-  margin: 0 0 1.2em;
-  font-size: 14.5px;
+  margin: 0 0 1.4em;
+  font-size: 14px;
   overflow-x: auto;
   display: block;
 }
 .markdown-body th,
 .markdown-body td {
-  border: 1px solid var(--brand-line);
-  padding: 0.55em 0.8em;
+  border: 1px solid var(--line-hairline);
+  padding: 0.6em 0.9em;
   text-align: left;
 }
 .markdown-body thead th {
-  background: var(--brand-ink);
-  color: #fff;
-  font-weight: 600;
+  background: var(--surface-dark);
+  color: var(--ink-on-dark);
+  font-weight: 500;
 }
 .markdown-body tbody tr:nth-child(even) {
-  background: var(--brand-paper2);
+  background: var(--surface-page);
 }
 .markdown-body hr {
   border: 0;
-  border-top: 1px solid var(--brand-line);
+  border-top: 1px solid var(--line-hairline);
   margin: 1.6em 0;
 }
 .markdown-body code {
-  background: var(--brand-paper2);
-  padding: 0.15em 0.4em;
-  border-radius: 5px;
-  font-size: 0.9em;
-  color: var(--brand-olive);
+  background: var(--surface-raised);
+  padding: 0.15em 0.45em;
+  border-radius: 6px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.88em;
+  color: var(--accent-blue);
 }
 .markdown-body pre {
-  background: var(--brand-ink);
-  color: #fff;
+  background: var(--surface-dark);
+  color: var(--ink-on-dark);
   padding: 1em 1.2em;
   border-radius: 12px;
   overflow-x: auto;
-  margin: 0 0 1.2em;
+  margin: 0 0 1.4em;
 }
 .markdown-body pre code {
   background: transparent;

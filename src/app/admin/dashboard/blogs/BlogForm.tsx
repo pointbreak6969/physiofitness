@@ -33,7 +33,9 @@ export default function BlogForm({
   const [slug, setSlug] = useState(initial?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(false);
   const [category, setCategory] = useState(initial?.category ?? "Blog");
-  const [date, setDate] = useState(initial?.date ?? new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(
+    initial?.date ?? new Date().toISOString().slice(0, 10)
+  );
   const [excerpt, setExcerpt] = useState(initial?.excerpt ?? "");
   const [body, setBody] = useState(initial?.body ?? "");
   const [isPending, setIsPending] = useState(false);
@@ -46,7 +48,7 @@ export default function BlogForm({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!title.trim() || !slug.trim() || !excerpt.trim() || !body.trim()) {
-      toast.error("Title, slug, excerpt and body are required.");
+      toast.error("Title, slug, excerpt, and body are required.");
       return;
     }
     setIsPending(true);
@@ -63,7 +65,9 @@ export default function BlogForm({
         const data = await res.json().catch(() => ({}));
         throw new Error(data.error || "Failed to save blog");
       }
-      toast.success(isEdit ? "Blog updated successfully." : "Blog created successfully.");
+      toast.success(
+        isEdit ? "Article updated successfully." : "Article published."
+      );
       router.push("/admin/dashboard/blogs");
       router.refresh();
     } catch (err) {
@@ -76,73 +80,94 @@ export default function BlogForm({
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="sm:col-span-2">
-          <label className="block text-sm font-medium text-brand-ink mb-1.5">Title</label>
+          <label className="block text-[13px] font-medium text-ink-secondary mb-1.5">
+            Title
+          </label>
           <input
             value={title}
             onChange={(e) => handleTitle(e.target.value)}
-            placeholder="Blog post title"
-            className="w-full border border-brand-line rounded-[10px] px-4 py-2.5 text-sm outline-none focus:border-brand-olive"
+            placeholder="Article title"
+            className="w-full h-10 bg-surface-page border border-line-hairline rounded-lg px-3.5 text-[14px] text-ink-primary outline-none focus:border-accent-blue focus:bg-surface-card transition-colors duration-150"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-brand-ink mb-1.5">Slug</label>
+          <label className="block text-[13px] font-medium text-ink-secondary mb-1.5">
+            Slug
+          </label>
           <input
             value={slug}
-            onChange={(e) => { setSlug(slugify(e.target.value)); setSlugTouched(true); }}
-            placeholder="blog-post-slug"
-            className="w-full border border-brand-line rounded-[10px] px-4 py-2.5 text-sm outline-none focus:border-brand-olive"
+            onChange={(e) => {
+              setSlug(slugify(e.target.value));
+              setSlugTouched(true);
+            }}
+            placeholder="article-url-slug"
+            className="w-full h-10 bg-surface-page border border-line-hairline rounded-lg px-3.5 font-mono text-[13.5px] text-ink-primary outline-none focus:border-accent-blue focus:bg-surface-card transition-colors duration-150"
           />
-          <p className="text-[11px] text-brand-sage mt-1">Auto-generated from title. Editable.</p>
+          <p className="text-[12px] text-ink-muted mt-1">
+            Auto-generated from title. Editable.
+          </p>
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-brand-ink mb-1.5">Category</label>
+            <label className="block text-[13px] font-medium text-ink-secondary mb-1.5">
+              Category
+            </label>
             <input
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full border border-brand-line rounded-[10px] px-4 py-2.5 text-sm outline-none focus:border-brand-olive"
+              className="w-full h-10 bg-surface-page border border-line-hairline rounded-lg px-3.5 text-[14px] text-ink-primary outline-none focus:border-accent-blue focus:bg-surface-card transition-colors duration-150"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-brand-ink mb-1.5">Date</label>
+            <label className="block text-[13px] font-medium text-ink-secondary mb-1.5">
+              Date
+            </label>
             <input
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full border border-brand-line rounded-[10px] px-4 py-2.5 text-sm outline-none focus:border-brand-olive"
+              className="w-full h-10 bg-surface-page border border-line-hairline rounded-lg px-3.5 font-mono text-[13.5px] text-ink-primary outline-none focus:border-accent-blue focus:bg-surface-card transition-colors duration-150"
             />
           </div>
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-brand-ink mb-1.5">Excerpt</label>
+        <label className="block text-[13px] font-medium text-ink-secondary mb-1.5">
+          Excerpt
+        </label>
         <textarea
           value={excerpt}
           onChange={(e) => setExcerpt(e.target.value)}
           rows={3}
           placeholder="Short summary shown on the blog listing page"
-          className="w-full border border-brand-line rounded-[10px] px-4 py-2.5 text-sm outline-none focus:border-brand-olive resize-y"
+          className="w-full bg-surface-page border border-line-hairline rounded-lg p-3.5 text-[14px] text-ink-primary outline-none focus:border-accent-blue focus:bg-surface-card transition-colors duration-150 resize-y"
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-brand-ink mb-1.5">Body (Markdown)</label>
+        <label className="block text-[13px] font-medium text-ink-secondary mb-1.5">
+          Body (Markdown)
+        </label>
         <MarkdownEditor value={body} onChange={setBody} />
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 pt-2">
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center gap-2 bg-brand-blue text-white rounded-full px-6 py-2.5 text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
+          className="inline-flex items-center justify-center gap-2 bg-accent-blue hover:bg-accent-blue-hover text-white rounded-lg px-5 h-10 text-[13.5px] font-medium transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {isPending ? "Saving…" : isEdit ? "Update Blog" : "Publish Blog"}
+          {isPending
+            ? "Saving…"
+            : isEdit
+              ? "Update article"
+              : "Publish article"}
         </button>
         <button
           type="button"
           onClick={() => router.push("/admin/dashboard/blogs")}
-          className="inline-flex items-center gap-2 bg-white border border-brand-line text-brand-ink rounded-full px-6 py-2.5 text-sm font-semibold hover:bg-brand-paper transition-colors"
+          className="inline-flex items-center justify-center gap-2 bg-surface-page border border-line-hairline text-ink-primary rounded-lg px-5 h-10 text-[13.5px] font-medium hover:bg-surface-raised transition-colors duration-150"
         >
           Cancel
         </button>

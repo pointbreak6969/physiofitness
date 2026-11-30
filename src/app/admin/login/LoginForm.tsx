@@ -1,9 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useActionState } from "react";
 import { adminLogin, type LoginState } from "./actions";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -13,58 +13,70 @@ export default function LoginForm() {
   const [state, action, isPending] = useActionState(adminLogin, initial);
 
   return (
-    <Card className="w-full shadow-xl border-0 ring-1 ring-border/60">
-      <CardHeader className="space-y-1 pb-6">
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-9 h-9 rounded-lg bg-brand-blue grid place-items-center">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-          </div>
-          <span className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">Physiofitness</span>
+    <div className="bg-surface-card border border-line-hairline rounded-2xl p-6 sm:p-8 shadow-[0_8px_24px_rgba(11,31,51,0.06)]">
+      <div className="mb-6">
+        <Image
+          src="/asdf.png"
+          alt="PhysioFitness Pain and Rehabilitation Center"
+          width={150}
+          height={59}
+          className="h-9 w-auto object-contain mb-5"
+        />
+        <div className="clinical-rule mb-3" aria-hidden="true">
+          <span className="clinical-rule-blue" />
+          <span className="clinical-rule-green" />
         </div>
-        <CardTitle className="text-2xl font-bold tracking-tight">Admin Portal</CardTitle>
-        <CardDescription>Sign in to access the dashboard</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form action={action} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="admin@example.com"
-              required
-              autoComplete="email"
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              name="password"
-              type="password"
-              required
-              autoComplete="current-password"
-            />
-          </div>
+        <h1 className="text-[22px] font-medium text-ink-primary">
+          Admin sign in
+        </h1>
+        <p className="text-[13.5px] text-ink-muted mt-1">
+          Sign in to manage clinic blog articles
+        </p>
+      </div>
 
-          {state.status === "error" && (
-            <p className="text-sm text-destructive bg-destructive/10 px-3 py-2 rounded-md">
-              {state.message}
-            </p>
-          )}
+      <form action={action} className="space-y-4">
+        <div className="space-y-1.5">
+          <Label htmlFor="email" className="text-[13px] font-medium text-ink-secondary">
+            Email
+          </Label>
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="admin@example.com"
+            required
+            autoComplete="email"
+            className="h-10 rounded-lg bg-surface-page border-line-hairline focus-visible:border-accent-blue focus-visible:ring-accent-blue/20"
+          />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor="password" className="text-[13px] font-medium text-ink-secondary">
+            Password
+          </Label>
+          <Input
+            id="password"
+            name="password"
+            type="password"
+            required
+            autoComplete="current-password"
+            className="h-10 rounded-lg bg-surface-page border-line-hairline focus-visible:border-accent-blue focus-visible:ring-accent-blue/20"
+          />
+        </div>
 
-          <Button
-            type="submit"
-            disabled={isPending}
-            className="w-full bg-brand-blue hover:bg-brand-blue/90 text-white mt-2"
-          >
-            {isPending ? "Signing in…" : "Sign In"}
-          </Button>
-        </form>
-      </CardContent>
-    </Card>
+        {state.status === "error" && (
+          <p className="text-[13px] text-destructive bg-destructive/10 border border-destructive/20 px-3 py-2 rounded-lg">
+            {state.message}
+          </p>
+        )}
+
+        <Button
+          type="submit"
+          disabled={isPending}
+          className="w-full h-10 rounded-lg bg-accent-blue hover:bg-accent-blue-hover text-white text-[13.5px] font-medium mt-2 transition-colors duration-150"
+        >
+          {isPending ? "Signing in…" : "Sign in"}
+        </Button>
+      </form>
+    </div>
   );
 }

@@ -1,44 +1,91 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import PageBanner from "@/components/shared/PageBanner";
+import SectionHeader from "@/components/shared/SectionHeader";
+import CTABanner from "@/components/shared/CTABanner";
 
 const team = [
-  { name: "Dr. Prakat Khanal", role: "Co-Founder & Physiotherapist", image: "/teammember1.jpg" },
-  { name: "Yuddha Baral", role: "Co-Founder & Head of Management", image: "/teammember2.jpg" },
+  {
+    name: "Dr. Prakat Khanal",
+    role: "Co-Founder & Physiotherapist",
+    focus:
+      "Leads clinical assessment, manual therapy, musculoskeletal rehabilitation, and individualised return-to-movement programming.",
+    image: "/teammember1.jpg",
+    objectPosition: "object-[70%_42%]",
+  },
+  {
+    name: "Yuddha Baral",
+    role: "Co-Founder & Head of Management",
+    focus:
+      "Oversees patient coordination, clinic operations, scheduling, and the supervised gym and rehabilitation environment.",
+    image: "/teammember2.jpg",
+    objectPosition: "object-[65%_62%]",
+  },
 ];
 
 export default function TeamPage() {
   return (
     <>
-      <PageBanner title="Our Team" crumb="Our Team" />
+      <PageBanner
+        title="Our team"
+        crumb="Team"
+        subtitle="The clinical and operational leadership behind PhysioFitness Pain and Rehabilitation Center."
+      />
 
-      <section className="py-[70px]">
-        <div className="max-w-[1180px] mx-auto px-7">
-          {/* Intro */}
-          <div className="text-center max-w-[760px] mx-auto mb-14">
-            <span className="inline-flex items-center gap-[10px] text-brand-olive font-serif italic text-[15px] mb-[10px]">
-              <svg width="48" height="14" viewBox="0 0 80 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M2 9h14l3-6 4 12 3-9 4 6h48"/>
-              </svg>
-              Our Team
-            </span>
-            <h2 className="text-[32px] tracking-[-0.02em] mb-3">
-              Meet our Expert <span className="font-serif italic font-normal text-brand-olive">Physiotherapists</span>
-            </h2>
-            <p className="text-brand-sage text-[14.5px]">Senior clinicians with decades of combined experience, all under one roof. Specialisations span sports, neuro, paediatric and chronic-pain physiotherapy.</p>
-          </div>
+      <section className="py-16 lg:py-24">
+        <div className="max-w-6xl mx-auto px-6">
+          <SectionHeader
+            eyebrow="Clinicians & leadership"
+            title="Dedicated to clear, patient-first care"
+            subtitle="Working together in Birauta-17, Pokhara so every assessment, treatment session, and gym progression stays coordinated."
+          />
 
-          {/* Team — circular avatars */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 max-w-[760px] mx-auto">
-            {team.map(({ name, role, image }) => (
-              <div key={name} className="bg-white border border-brand-line rounded-[16px] p-7 pb-[26px] text-center hover:-translate-y-1 hover:shadow-[0_22px_44px_-22px_rgba(38,43,21,0.25)] transition-[transform,box-shadow] duration-200">
-                <div className="w-[150px] h-[150px] rounded-full mx-auto mb-[18px] relative overflow-hidden shadow-[inset_0_-16px_24px_rgba(38,43,21,0.2)]">
-                  <Image src={image} alt={name} fill sizes="150px" className="object-cover" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mt-12">
+            {team.map(({ name, role, focus, image, objectPosition }) => (
+              <div
+                key={name}
+                className="bg-surface-card border border-line-hairline rounded-2xl p-2 flex flex-col"
+              >
+                <div className="aspect-[4/5] rounded-lg relative overflow-hidden bg-surface-raised">
+                  <Image
+                    src={image}
+                    alt={name}
+                    fill
+                    sizes="(min-width: 768px) 440px, 100vw"
+                    className={`object-cover ${objectPosition}`}
+                  />
                 </div>
-                <h4 className="text-[16px] mb-[6px]">{name}</h4>
-                <p className="text-brand-sage text-[13px]">{role}</p>
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div>
+                    <h2 className="text-[19px] font-medium text-ink-primary">
+                      {name}
+                    </h2>
+                    <p className="text-[13.5px] font-medium text-accent-blue mt-0.5 mb-3">
+                      {role}
+                    </p>
+                    <p className="text-[14px] text-ink-secondary leading-relaxed">
+                      {focus}
+                    </p>
+                  </div>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-primary hover:text-accent-blue transition-colors duration-150"
+                  >
+                    Book an appointment
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
+
+          <CTABanner
+            title="Ready to schedule your first visit?"
+            subtitle="Meet with our clinic team in Birauta-17, Pokhara for a structured assessment."
+            buttonText="Book assessment"
+            buttonHref="/contact"
+          />
         </div>
       </section>
     </>

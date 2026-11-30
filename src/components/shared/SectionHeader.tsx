@@ -3,34 +3,51 @@ interface SectionHeaderProps {
   title: React.ReactNode;
   subtitle?: string;
   dark?: boolean;
+  align?: "center" | "left";
 }
 
-export default function SectionHeader({ eyebrow, title, subtitle, dark }: SectionHeaderProps) {
+export default function SectionHeader({
+  eyebrow,
+  title,
+  subtitle,
+  dark,
+  align = "center",
+}: SectionHeaderProps) {
+  const isLeft = align === "left";
+
   return (
-    <div className="text-center">
+    <div className={isLeft ? "text-left" : "text-center"}>
       {eyebrow && (
-        <span
-          className={`inline-block text-[11px] tracking-[0.22em] font-bold uppercase px-[14px] py-[6px] border rounded-full mb-3 ${
-            dark
-              ? "text-brand-mist border-brand-mist/40 bg-transparent"
-              : "text-brand-olive border-brand-mist bg-brand-paper"
+        <div
+          className={`inline-flex items-center gap-2.5 mb-3 ${
+            isLeft ? "" : "justify-center"
           }`}
         >
-          {eyebrow}
-        </span>
+          <span className="clinical-rule" aria-hidden="true">
+            <span className="clinical-rule-blue" />
+            <span className="clinical-rule-green" />
+          </span>
+          <span
+            className={`text-[13px] font-medium ${
+              dark ? "text-ink-on-dark-muted" : "text-ink-muted"
+            }`}
+          >
+            {eyebrow}
+          </span>
+        </div>
       )}
       <h2
-        className={`text-[36px] leading-[1.15] tracking-[-0.02em] my-[14px] ${
-          dark ? "text-white" : ""
+        className={`text-[28px] sm:text-[34px] leading-[1.15] tracking-[-0.02em] font-medium ${
+          dark ? "text-ink-on-dark" : "text-ink-primary"
         }`}
       >
         {title}
       </h2>
       {subtitle && (
         <p
-          className={`max-w-[620px] mx-auto text-[15px] ${
-            dark ? "text-brand-mist" : "text-brand-sage"
-          }`}
+          className={`mt-3 text-[15px] leading-relaxed max-w-xl ${
+            isLeft ? "" : "mx-auto"
+          } ${dark ? "text-ink-on-dark-muted" : "text-ink-secondary"}`}
         >
           {subtitle}
         </p>

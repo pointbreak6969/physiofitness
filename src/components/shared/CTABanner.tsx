@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 interface CTABannerProps {
   title: string;
@@ -7,32 +8,32 @@ interface CTABannerProps {
   buttonHref: string;
 }
 
-export default function CTABanner({ title, subtitle, buttonText, buttonHref }: CTABannerProps) {
+export default function CTABanner({
+  title,
+  subtitle,
+  buttonText,
+  buttonHref,
+}: CTABannerProps) {
   return (
-    <div className="relative mt-14 bg-brand-ink text-brand-paper rounded-[18px] px-7 py-[22px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 overflow-hidden">
-      <div
-        className="absolute inset-0 rounded-[18px]"
-        style={{ background: "radial-gradient(circle at 90% 50%, rgba(175,180,173,0.18), transparent 60%)" }}
-      />
-      <div className="relative flex items-center gap-[18px]">
-        <span className="w-[44px] h-[44px] rounded-full bg-brand-blue grid place-items-center text-brand-paper flex-shrink-0">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 12h14M13 5l7 7-7 7" />
-          </svg>
-        </span>
-        <div>
-          <h4 className="text-white text-[18px]">{title}</h4>
-          <p className="text-brand-mist text-[13px] mt-[2px]">{subtitle}</p>
+    <div className="mt-12 bg-surface-dark border border-line-dark rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div className="space-y-1.5">
+        <div className="clinical-rule mb-2" aria-hidden="true">
+          <span className="clinical-rule-blue" />
+          <span className="clinical-rule-green" />
         </div>
+        <h3 className="text-ink-on-dark text-[18px] sm:text-[20px] font-medium">
+          {title}
+        </h3>
+        <p className="text-ink-on-dark-muted text-[14px] leading-relaxed">
+          {subtitle}
+        </p>
       </div>
       <Link
         href={buttonHref}
-        className="relative inline-flex items-center gap-[8px] bg-brand-blue text-white rounded-full px-[22px] py-[12px] text-[13px] font-semibold hover:opacity-90 transition-opacity flex-shrink-0"
+        className="inline-flex items-center gap-2 bg-accent-blue hover:bg-accent-blue-hover text-white rounded-lg px-5 h-10 text-[13px] font-medium transition-colors duration-150 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
       >
         {buttonText}
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M5 12h14M13 5l7 7-7 7" />
-        </svg>
+        <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
       </Link>
     </div>
   );

@@ -1,49 +1,43 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Bold, Heading2, Heading3, List, Table } from "lucide-react";
 import MarkdownRenderer from "@/components/shared/MarkdownRenderer";
 
 const toolbarButtons = [
   {
     label: "Bold",
     title: "Bold",
-    icon: "B",
-    action: () => {
-      return { prefix: "**", suffix: "**" };
-    },
-    className: "font-bold text-[15px]",
+    Icon: Bold,
+    action: () => ({ prefix: "**", suffix: "**" }),
   },
   {
     label: "Heading",
     title: "Heading (H2)",
-    icon: "H",
+    Icon: Heading2,
     action: () => ({ prefix: "## ", suffix: "\n\n" }),
-    className: "font-bold text-[15px]",
   },
   {
     label: "Subheading",
     title: "Subheading (H3)",
-    icon: "H3",
+    Icon: Heading3,
     action: () => ({ prefix: "### ", suffix: "\n\n" }),
-    className: "font-bold text-[13px]",
   },
   {
     label: "Bullet list",
-    title: "Bullet List",
-    icon: "• ≡",
+    title: "Bullet list",
+    Icon: List,
     action: () => ({ prefix: "- ", suffix: "" }),
-    className: "",
   },
   {
     label: "Table",
-    title: "Table",
-    icon: "▦",
+    title: "Insert table",
+    Icon: Table,
     action: () => ({
       prefix:
         "| Header 1 | Header 2 | Header 3 |\n| --- | --- | --- |\n| Cell | Cell | Cell |\n",
       suffix: "",
     }),
-    className: "",
   },
 ] as const;
 
@@ -79,22 +73,24 @@ export default function MarkdownEditor({
   }
 
   return (
-    <div className="border border-brand-line rounded-[14px] overflow-hidden bg-white">
-      {/* Toolbar */}
-      <div className="flex items-center gap-1.5 border-b border-brand-line px-3 py-2 bg-brand-paper flex-wrap">
-        {toolbarButtons.map((b) => (
+    <div className="border border-line-hairline rounded-xl overflow-hidden bg-surface-card">
+      <div className="flex items-center gap-1 border-b border-line-hairline px-3 py-2 bg-surface-page flex-wrap">
+        {toolbarButtons.map(({ label, title, Icon, action }) => (
           <button
-            key={b.label}
+            key={label}
             type="button"
-            title={b.title}
-            onClick={() => applyAction(b.action)}
-            className={`w-9 h-9 rounded-[8px] grid place-items-center text-brand-ink hover:bg-brand-olive hover:text-white transition-colors cursor-pointer ${b.className}`}
+            title={title}
+            aria-label={label}
+            onClick={() => applyAction(action)}
+            className="w-8 h-8 rounded-lg grid place-items-center text-ink-secondary hover:bg-surface-raised hover:text-ink-primary transition-colors duration-150"
           >
-            {b.icon}
+            <Icon className="w-4 h-4" strokeWidth={1.5} />
           </button>
         ))}
+
         <div className="flex-1" />
-        <div className="flex items-center gap-1 bg-white border border-brand-line rounded-full p-1">
+
+        <div className="flex items-center gap-1 bg-surface-card border border-line-hairline rounded-lg p-0.5">
           {[
             { id: "edit", label: "Edit" },
             { id: "preview", label: "Preview" },
@@ -103,10 +99,10 @@ export default function MarkdownEditor({
               key={t.id}
               type="button"
               onClick={() => setShowPreview(t.id === "preview")}
-              className={`px-4 py-1.5 rounded-full text-[12px] font-semibold transition-colors cursor-pointer ${
+              className={`px-3 h-7 rounded-md text-[12.5px] font-medium transition-colors duration-150 ${
                 (t.id === "preview") === showPreview
-                  ? "bg-brand-olive text-white"
-                  : "text-brand-sage hover:text-brand-ink"
+                  ? "bg-accent-blue text-white"
+                  : "text-ink-muted hover:text-ink-primary"
               }`}
             >
               {t.label}
@@ -120,7 +116,9 @@ export default function MarkdownEditor({
           {value.trim() ? (
             <MarkdownRenderer markdown={value} />
           ) : (
-            <p className="text-brand-sage text-[14px]">Nothing to preview yet — start writing in Edit mode.</p>
+            <p className="text-ink-muted text-[14px]">
+              Nothing to preview yet. Switch to Edit to start writing.
+            </p>
           )}
         </div>
       ) : (
@@ -128,8 +126,8 @@ export default function MarkdownEditor({
           ref={textareaRef}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="Write your blog post in Markdown… Use the toolbar above for bold, headings, bullet points and tables."
-          className="w-full min-h-[420px] bg-white border-0 outline-none p-[22px_24px] text-[14.5px] leading-[1.7] text-brand-ink resize-y font-sans placeholder:text-brand-sage"
+          placeholder="Write your article in Markdown…"
+          className="w-full min-h-[420px] bg-surface-card border-0 outline-none p-6 text-[14.5px] leading-relaxed text-ink-primary resize-y font-sans placeholder:text-ink-muted"
         />
       )}
     </div>

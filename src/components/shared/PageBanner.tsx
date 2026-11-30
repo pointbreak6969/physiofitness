@@ -1,48 +1,44 @@
 import Link from "next/link";
-import { Home } from "lucide-react";
+import { Home, ChevronRight } from "lucide-react";
 
 interface PageBannerProps {
   title: string;
   crumb: string;
+  subtitle?: string;
 }
 
-export default function PageBanner({ title, crumb }: PageBannerProps) {
+export default function PageBanner({ title, crumb, subtitle }: PageBannerProps) {
   return (
-    <section
-      className="relative h-[260px] overflow-hidden"
-      style={{
-        background: `
-          linear-gradient(90deg, var(--brand-paper) 0%, var(--brand-paper) 40%, rgba(255,255,255,0) 80%),
-          linear-gradient(135deg, #a3d94a 0%, #73c01a 45%, #3a7a12 100%)
-        `,
-      }}
-    >
-      {/* Decorative panel */}
-      <div
-        className="absolute right-[4%] top-[8%] bottom-[8%] w-[46%] rounded-[24px] opacity-[0.65]"
-        style={{
-          background: `
-            radial-gradient(ellipse at 55% 35%, #edf9d8 0 14%, transparent 15%),
-            linear-gradient(180deg, #a3d94a 30%, #73c01a 60%, #3a7a12 100%)
-          `,
-          maskImage: "linear-gradient(90deg, transparent 0, #000 25%, #000 100%)",
-          WebkitMaskImage: "linear-gradient(90deg, transparent 0, #000 25%, #000 100%)",
-        }}
-      />
-      {/* Stripe accent */}
-      <div
-        className="absolute right-[10%] top-[35%] w-[14%] h-[8%] bg-brand-ink rounded-[4px] opacity-70"
-        style={{ transform: "rotate(-12deg)" }}
-      />
-
-      <div className="relative z-10 max-w-[1180px] mx-auto px-7 h-full flex flex-col justify-center gap-[14px]">
-        <h1 className="text-[44px] text-brand-olive tracking-[-0.02em]">{title}</h1>
-        <div className="inline-flex items-center gap-[10px] bg-white border border-brand-line rounded-full px-[18px] py-[8px] text-[13px] text-[#3f3f3f] font-semibold self-start">
-          <Link href="/" className="text-brand-sage hover:text-brand-ink transition-colors">
-            <Home size={14} />
+    <section className="bg-surface-card border-b border-line-hairline py-12 sm:py-16">
+      <div className="max-w-6xl mx-auto px-6">
+        <nav
+          aria-label="Breadcrumb"
+          className="inline-flex items-center gap-2 text-[13px] text-ink-muted mb-4"
+        >
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 hover:text-ink-primary transition-colors duration-150"
+          >
+            <Home className="w-3.5 h-3.5" strokeWidth={1.5} />
+            <span>Home</span>
           </Link>
-          <span className="text-brand-sage">›</span>
-          <span className="text-brand-ink">{crumb}</span>
+          <ChevronRight className="w-3.5 h-3.5 text-ink-muted" strokeWidth={1.5} />
+          <span className="text-ink-primary font-medium">{crumb}</span>
+        </nav>
+
+        <div className="flex flex-col gap-3">
+          <div className="clinical-rule" aria-hidden="true">
+            <span className="clinical-rule-blue" />
+            <span className="clinical-rule-green" />
+          </div>
+          <h1 className="text-[32px] sm:text-[42px] leading-[1.1] tracking-[-0.025em] font-medium text-ink-primary">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="text-[15px] sm:text-[16px] text-ink-secondary max-w-2xl leading-relaxed">
+              {subtitle}
+            </p>
+          )}
         </div>
       </div>
     </section>

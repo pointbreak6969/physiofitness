@@ -1,5 +1,12 @@
 import Image from "next/image";
+import {
+  ClipboardCheck,
+  Target,
+  Stethoscope,
+  HeartHandshake,
+} from "lucide-react";
 import PageBanner from "@/components/shared/PageBanner";
+import SectionHeader from "@/components/shared/SectionHeader";
 import Gallery from "@/components/Gallery";
 
 const galleryImages = [
@@ -25,132 +32,160 @@ const galleryImages = [
 
 const whyCards = [
   {
-    icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>,
-    title: "Assessment-Led Care",
-    desc: "Every plan begins with a detailed assessment of your condition, movement, goals and daily needs.",
+    Icon: ClipboardCheck,
+    title: "Assessment-led care",
+    desc: "Every plan begins with a detailed assessment of your condition, movement, goals, and daily needs.",
   },
   {
-    icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0Z"/><path d="M9 12l2 2 4-4"/></svg>,
-    title: "Complete Rehabilitation",
-    desc: "From pain relief and mobility work to strength, balance and return-to-activity training, your care progresses with you.",
+    Icon: Target,
+    title: "Complete rehabilitation",
+    desc: "From pain relief and mobility work to strength, balance, and return-to-activity training, your care progresses with you.",
   },
   {
-    icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M9 11h.01M15 11h.01M9 15h6M12 2v4"/></svg>,
-    title: "Targeted Treatments",
-    desc: "Manual therapy, therapeutic exercise and selected modalities are used according to your clinical needs.",
+    Icon: Stethoscope,
+    title: "Targeted treatments",
+    desc: "Manual therapy, therapeutic exercise, and selected modalities are used according to your clinical needs.",
   },
   {
-    icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 12c0 4.4-3.6 8-8 8s-8-3.6-8-8 3.6-8 8-8c2 0 3.7.7 5.1 1.9"/><path d="M9 12l2 2 5-5"/></svg>,
-    title: "Personalised Support",
-    desc: "Clear home exercises, progress reviews and practical advice help you continue improving beyond the clinic.",
+    Icon: HeartHandshake,
+    title: "Personalised support",
+    desc: "Clear home exercises, progress reviews, and practical advice help you continue improving beyond the clinic.",
   },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageBanner title="About Us" crumb="About Us" />
+      <PageBanner
+        title="About PhysioFitness"
+        crumb="About"
+        subtitle="Assessment-led physiotherapy, pain rehabilitation, and supervised fitness in Birauta-17, Pokhara."
+      />
 
       {/* ── Who We Are ────────────────────────────────────────────── */}
-      <section className="py-[70px]">
-        <div className="max-w-[1180px] mx-auto px-7">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-[60px] items-center">
-            <div>
-              <div className="flex items-center gap-3 mb-[14px]">
-                <span className="w-9 h-[2px] bg-brand-olive rounded-[2px]" />
-                <span className="font-serif italic text-brand-olive text-[16px]">Who We Are</span>
-              </div>
-              <h2 className="text-[32px] tracking-[-0.01em] mb-[18px]">
-                About <span className="font-serif italic font-normal text-brand-olive">Physiofitness</span>
-              </h2>
-              <p className="text-[#3f3f3f] text-[14.5px] mb-[14px]">
-                Welcome to <strong className="text-brand-ink">Physiofitness</strong>, a physiotherapy, rehabilitation and fitness centre in Birauta-17, Pokhara. We help people manage pain, recover from injury or surgery, rebuild strength and return to everyday activities with confidence.
+      <section className="py-16 lg:py-24">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <SectionHeader
+                align="left"
+                eyebrow="Who we are"
+                title="Built around guided, safe, and personal movement"
+              />
+              <p className="text-[15px] text-ink-secondary leading-relaxed">
+                <strong className="font-medium text-ink-primary">PhysioFitness</strong> is a physiotherapy, rehabilitation, and fitness centre in Birauta-17, Pokhara. We help people manage pain, recover from injury or surgery, rebuild strength, and return to everyday activities with confidence.
               </p>
-              <p className="text-[#3f3f3f] text-[14.5px] mb-[14px]">
-                Our services include detailed assessment and treatment planning, manual therapy, therapeutic exercise, posture and ergonomic advice, pain education, home exercise programmes and regular progress monitoring. We also provide referral guidance when a medical concern needs further attention.
-              </p>
-              <p className="text-[#3f3f3f] text-[14.5px]">
-                <strong className="text-brand-ink">Physiofitness</strong> — personalised physiotherapy, rehabilitation and fitness support for moving better and living more confidently.
+              <p className="text-[15px] text-ink-secondary leading-relaxed">
+                Our services include detailed assessment and treatment planning, manual therapy, therapeutic exercise, posture and ergonomic advice, pain education, home exercise programmes, and regular progress monitoring. We also provide referral guidance when a medical concern needs further attention.
               </p>
             </div>
 
-            {/* Clinic photo */}
-            <div className="aspect-square rounded-full relative overflow-hidden shadow-[0_30px_60px_-30px_rgba(38,43,21,0.4)]">
-              <Image
-                src="/clinic1.jpg"
-                alt="PhysioFitness clinic"
-                fill
-                sizes="(min-width: 1024px) 40vw, 90vw"
-                className="object-cover"
-              />
+            <div className="lg:col-span-5">
+              <div className="bg-surface-card border border-line-hairline rounded-2xl p-2">
+                <div className="aspect-[4/3] rounded-xl relative overflow-hidden bg-surface-raised">
+                  <Image
+                    src="/clinic1.jpg"
+                    alt="PhysioFitness treatment bays in Pokhara"
+                    fill
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── Our Story ─────────────────────────────────────────────── */}
-      <section className="bg-brand-paper2 py-[70px] pt-0">
-        <div className="max-w-[1180px] mx-auto px-7">
-          <div className="flex items-center gap-3 mb-[14px]">
-            <span className="w-9 h-[2px] bg-brand-olive rounded-[2px]" />
-            <span className="font-serif italic text-brand-olive text-[16px]">More About Us</span>
+      <section className="bg-surface-card border-y border-line-hairline py-16 lg:py-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="max-w-3xl space-y-4">
+            <SectionHeader
+              align="left"
+              eyebrow="Our approach"
+              title="How recovery works here"
+            />
+            <p className="text-[15px] text-ink-secondary leading-relaxed pt-2">
+              At PhysioFitness, recovery starts with understanding your condition and what you need to get back to. We assess movement, identify key limitations, and create a practical plan that supports pain relief, mobility, strength, and function.
+            </p>
+            <p className="text-[15px] text-ink-secondary leading-relaxed">
+              Your treatment may include manual therapy, therapeutic exercise, IASTM, chiropractic physiotherapy, dry needling, taping, cupping, IFT or ultrasound, myofascial release, and muscle energy techniques. Each option is selected only when it is appropriate for your condition and goals.
+            </p>
+            <p className="text-[15px] text-ink-secondary leading-relaxed">
+              We pair in-clinic care with clear advice, home exercises, and regular progress reviews, so you have support at every stage of recovery — from managing pain to returning to daily life, work, sport, or fitness.
+            </p>
           </div>
-          <h2 className="text-[32px] tracking-[-0.01em] mb-6">
-            Our <span className="font-serif italic font-normal text-brand-olive">Story</span>
-          </h2>
-          <p className="text-[#3f3f3f] text-[14.5px] mb-3 max-w-[900px]">At Physiofitness, recovery starts with understanding your condition and what you need to get back to. We assess movement, identify key limitations and create a practical plan that supports pain relief, mobility, strength and function.</p>
-          <p className="text-[#3f3f3f] text-[14.5px] mb-3 max-w-[900px]">Your treatment may include manual therapy, therapeutic exercise, IASTM, chiropractic physiotherapy, dry needling, taping, cupping, IFT or ultrasound, myofascial release and muscle energy techniques. Each option is selected only when it is appropriate for your condition and goals.</p>
-          <p className="text-[#3f3f3f] text-[14.5px] max-w-[900px]">We pair in-clinic care with clear advice, home exercises and regular progress reviews, so you have support at every stage of recovery — from managing pain to returning to daily life, work, sport or fitness.</p>
         </div>
       </section>
 
       {/* ── Gallery ───────────────────────────────────────────────── */}
-      <section className="py-[70px] pt-0">
-        <div className="max-w-[1180px] mx-auto px-7">
-          <div className="flex items-center gap-3 mb-[14px]">
-            <span className="w-9 h-[2px] bg-brand-olive rounded-[2px]" />
-            <span className="font-serif italic text-brand-olive text-[16px]">Take a Look Inside</span>
+      <section className="py-16 lg:py-24">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="mb-10">
+            <SectionHeader
+              align="left"
+              eyebrow="Inside the clinic"
+              title="Clinic spaces & rehabilitation gym"
+              subtitle="Click any photograph to view full screen."
+            />
           </div>
-          <h2 className="text-[32px] tracking-[-0.01em] mb-8">
-            Our <span className="font-serif italic font-normal text-brand-olive">Clinic</span> Gallery
-          </h2>
           <Gallery images={galleryImages} />
         </div>
       </section>
 
       {/* ── Why Us ────────────────────────────────────────────────── */}
-      <section className="py-[70px]">
-        <div className="max-w-[1180px] mx-auto px-7">
-          <div className="flex items-center gap-3 mb-[14px]">
-            <span className="w-9 h-[2px] bg-brand-olive rounded-[2px]" />
-            <span className="font-serif italic text-brand-olive text-[16px]">Why Us?</span>
-          </div>
-          <h2 className="text-[32px] tracking-[-0.01em] mb-8">
-            Why <span className="font-serif italic font-normal text-brand-olive">Physiofitness</span>?
-          </h2>
-
-          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1.2fr] gap-14 items-center">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-[26px]">
-              {whyCards.map(({ icon, title, desc }) => (
-                <div key={title} className="bg-white border border-brand-line rounded-[14px] p-[22px] pb-6">
-                  <div className="w-[44px] h-[44px] rounded-full bg-brand-paper border border-brand-line grid place-items-center text-brand-olive mb-[14px]">
-                    {icon}
+      <section className="bg-surface-card border-t border-line-hairline py-16 lg:py-24">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7">
+              <SectionHeader
+                align="left"
+                eyebrow="Why PhysioFitness"
+                title="Standards that guide every session"
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+                {whyCards.map(({ Icon, title, desc }) => (
+                  <div
+                    key={title}
+                    className="bg-surface-page border border-line-hairline rounded-xl p-6"
+                  >
+                    <div className="w-9 h-9 rounded-lg bg-accent-blue-soft text-accent-blue grid place-items-center mb-4">
+                      <Icon className="w-[18px] h-[18px]" strokeWidth={1.5} />
+                    </div>
+                    <h3 className="text-[15px] font-medium text-ink-primary mb-1.5">
+                      {title}
+                    </h3>
+                    <p className="text-[13.5px] text-ink-secondary leading-relaxed">
+                      {desc}
+                    </p>
                   </div>
-                  <h4 className="text-[15.5px] mb-[6px]">{title}</h4>
-                  <p className="text-brand-sage text-[12.8px] leading-[1.55]">{desc}</p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
-            <div className="bg-brand-paper border border-brand-line rounded-[18px] p-[50px_40px] text-center">
-              <div className="w-[78px] h-[78px] rounded-[18px] bg-brand-ink grid place-items-center text-brand-mist mx-auto mb-[18px]">
-                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M20.8 4.6c-1.5-1.5-4-1.5-5.5 0L12 7.9 8.7 4.6c-1.5-1.5-4-1.5-5.5 0s-1.5 4 0 5.5l8.8 8.8 8.8-8.8c1.5-1.5 1.5-4 0-5.5Z"/>
-                </svg>
+            <div className="lg:col-span-5">
+              <div className="bg-surface-page border border-line-hairline rounded-2xl p-8 text-center">
+                <div className="flex justify-center mb-6">
+                  <Image
+                    src="/asdf.png"
+                    alt="PhysioFitness Pain and Rehabilitation Center"
+                    width={220}
+                    height={87}
+                    className="h-16 w-auto object-contain"
+                  />
+                </div>
+                <div className="clinical-rule mb-5" aria-hidden="true">
+                  <span className="clinical-rule-blue" />
+                  <span className="clinical-rule-green" />
+                </div>
+                <p className="text-[14px] text-ink-secondary leading-relaxed mb-6">
+                  Physiotherapy, pain rehabilitation, and supervised fitness in Birauta-17, Pokhara.
+                </p>
+                <div className="border-t border-line-hairline pt-4 text-[12px] font-mono text-ink-muted">
+                  A unit of Physiobic Healthcare Pvt. Ltd.
+                </div>
               </div>
-              <div className="text-[30px] font-extrabold text-brand-ink tracking-[0.03em]">Physiofitness</div>
-              <div className="text-[10.5px] text-brand-sage tracking-[0.18em] mt-[6px] font-semibold">PHYSIOTHERAPY · REHABILITATION · FITNESS</div>
-              <div className="text-[10.5px] text-brand-olive tracking-[0.18em] mt-[14px] font-semibold border-t border-brand-line pt-[14px]">A UNIT OF PHYSIOBIC HEALTHCARE PVT LTD</div>
             </div>
           </div>
         </div>
